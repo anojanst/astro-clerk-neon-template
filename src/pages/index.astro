@@ -1,0 +1,13 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import { ExampleCard } from "@/components/ExampleCard";
+---
+
+<Layout title="Astro + Clerk + Neon Template">
+  <main
+    class="flex min-h-screen flex-col items-center justify-center gap-6 p-8"
+  >
+    <h1 class="text-2xl font-semibold">Astro + Clerk + Neon Template</h1>
+    <ExampleCard client:load />
+  </main>
+</Layout>

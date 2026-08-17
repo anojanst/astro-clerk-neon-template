@@ -1,0 +1,38 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import { SignOutButton } from "@clerk/astro/components";
+import { Button } from "@/components/ui/button";
+
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+
+const navItems = [{ href: "/dashboard", label: "Dashboard" }];
+---
+
+<Layout title={title}>
+  <div class="flex min-h-screen">
+    <aside class="flex w-56 shrink-0 flex-col gap-4 border-r p-4">
+      <nav class="flex flex-1 flex-col gap-1">
+        {
+          navItems.map((item) => (
+            <a
+              href={item.href}
+              class="hover:bg-muted rounded-md px-3 py-2 text-sm font-medium"
+            >
+              {item.label}
+            </a>
+          ))
+        }
+      </nav>
+      <SignOutButton asChild>
+        <Button variant="outline">Log out</Button>
+      </SignOutButton>
+    </aside>
+    <main class="flex-1 p-8">
+      <slot />
+    </main>
+  </div>
+</Layout>
